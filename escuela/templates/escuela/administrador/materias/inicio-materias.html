@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-lg">
+                <div class="card-header text-center text-white">
+                    <h4>Listado de Materias</h4>
+                </div>
+                <div class="card-body">
+                    <div class="text-end mb-4">
+                        <a href="{% url 'escuela:crear_materia' %}" class="btn btn-primary">Crear Nueva Materia</a>
+                    </div>
+
+                    {% if materias %}
+                    <ul class="list-group">
+                        {% for materia in materias %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>{{ materia.nombre }}</span>
+                            
+                            <!-- Desplegar los grupos a los que pertenece la materia -->
+                          
+
+                            <div class="btn-group">
+                                <a href="{% url "escuela:ver_materia" id_materia=materia.id %}" class="btn btn-primary btn-sm me-2">Ver</a>
+                                <a href="{% url "escuela:editar_materia" id_materia=materia.id %}" class="btn btn-primary btn-sm me-2">Editar</a>
+                                <a href="{% url "escuela:eliminar_materia" id_materia=materia.id %}" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro de que deseas eliminar esta materia?');">Eliminar</a>
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="text-center text-muted">No hay materias registradas.</p>
+                    {% endif %}
+                </div>
+
+                <!-- Botón Regresar -->
+                <div class="text-center mb-3">
+                    <a href="{% url 'escuela:home' %}" class="btn btn-secondary">Regresar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

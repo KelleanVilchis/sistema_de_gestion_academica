@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-sm">
+                <div class="card-header text-center text-white">
+                    <h4>Información de la Materia</h4>
+                </div>
+                <div class="card-body">
+                    <h5>Materia: <strong>{{ materia.nombre }}</strong></h5>
+                    <p>Grupo: <strong>{{ grupo.nombre }}</strong></p>
+                    <p class="mb-3">Profesor: <strong>{{ profesor }}</strong></p>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">Alumnos Inscritos</h5>
+                        {% if request.user.user_type == 'PRF' %}
+                        <button id="editarBtn" class="btn btn-warning btn-sm">Editar Calificaciones</button>{% endif %}
+                    </div>
+                    {% if alumnos %}
+                    <form method="post">
+                        {% csrf_token %}
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Nombre del Alumno</th>
+                                    <th>Calificación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for alumno in alumnos %}
+                                    <tr>
+                                        <td>{{ alumno.alumno }}</td>
+                                        <td>
+                                            <input type="number" class="form-control calificacion-input" name="calificacion_{{ alumno.alumno.id }}" 
+                                                value="{% if alumno.calificacion is None %}0{% else %}{{ alumno.calificacion }}{% endif %}" 
+                                                min="0" max="100" disabled>
+                                        </td>
+                                        {% if request.user.user_type == 'PRF' %}
+                                            {% if alumno in alumnos_con_representante %}
+                                            <!-- Si el alumno tiene asignado un representante -->
+                                            <td>
+                                                <a href="{% url 'escuela:quitar_representante' id_alumno=alumno.alumno.id id_grupo=grupo.id id_materia=materia.id %}" 
+                                                class="btn btn-outline-danger btn-sm">
+                                                    Quitar Asignación
+                                                </a>
+                                            </td>
+                                            {% else %}
+                                            <!-- Si el alumno no tiene representante -->
+                                            <td>
+                                                <a href="{% url 'escuela:asignar_representante' id_alumno=alumno.alumno.id id_grupo=grupo.id id_materia=materia.id %}" 
+                                                class="btn btn-outline-info btn-sm">
+                                                    Asignar Representante
+                                                </a>
+                                            </td>
+                                            {% endif %}
+                                        {% endif %}
+                                    </tr>
+                                    {% endfor %}
+
+
+                            </tbody>
+                        </table>
+                        <div class="text-end">
+                            <button type="submit" id="guardarBtn" class="btn btn-success" style="display: none;">Guardar</button>
+                        </div>
+                    </form>
+                    {% else %}
+                    <p class="text-center text-muted">No hay alumnos inscritos en esta materia.</p>
+                    {% endif %}
+                </div>
+                <div class="card-footer text-end">
+                    {% if request.user.user_type == 'PRF' %}
+                    <a href="{% url 'escuela:inicio_profesor' %}" class="btn btn-secondary">Regresar</a>
+                    {% elif request.user.user_type == 'ALU' %}
+                    <a href="{% url 'escuela:ver_materias_alumno' %}" class="btn btn-secondary">Regresar</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const editarBtn = document.getElementById("editarBtn");
+        const guardarBtn = document.getElementById("guardarBtn");
+        const inputs = document.querySelectorAll(".calificacion-input");
+
+        if (editarBtn) {
+            editarBtn.addEventListener("click", function () {
+                inputs.forEach(input => input.removeAttribute("disabled"));
+                guardarBtn.style.display = "block";
+                editarBtn.style.display = "none";
+            });
+        }
+    });
+</script>
+{% endblock %}

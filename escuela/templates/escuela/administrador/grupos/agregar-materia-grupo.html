@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header text-center text-white">
+                    <h4>Agregar Materias al Grupo</h4>
+                </div>
+                <div class="card-body">
+                    <h5 class="text-center mb-4">Grupo Seleccionado: {{ grupo.nombre }}</h5>
+                    
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label>Selecciona las Materias</label>
+                            {% if materias_disponibles %}
+                                <ul class="list-group">
+                                    {% for materia in materias_disponibles %}
+                                    <li class="list-group-item">
+                                        <input type="checkbox" id="materia_{{ materia.id }}" name="materias" value="{{ materia.id }}">
+                                        <label for="materia_{{ materia.id }}">{{ materia.nombre }}</label>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p class="text-muted text-center">No hay materias disponibles para agregar.</p>
+                            {% endif %}
+                        </div>
+                        
+                        {% if materias_disponibles %}
+                        <div class="form-group text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-block">Agregar Materias</button>
+                        </div>
+                        {% endif %}
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <a href="{% url 'escuela:ver_grupos' %}" class="btn btn-secondary">Regresar a la Lista de Grupos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

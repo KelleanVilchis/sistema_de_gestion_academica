@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center rounded-top">
+                    <h4 class="mb-0">Lista de Grupos</h4>
+                </div>
+                <div class="card-body p-4">
+
+                    {% if grupos %}
+                        <ul class="list-group list-group-flush">
+                            {% for grupo in grupos %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center border-0 py-3">
+                                    <span class="fw-semibold">{{ grupo.name }}</span>
+                                    <div class="d-flex gap-2">
+                                        <a href="{% url 'accounts:editar_grupo' id_grupo=grupo.id %}" class="btn btn-primary btn-sm px-3">
+                                            Editar
+                                        </a>
+                                        <a href="{% url 'accounts:eliminar_grupo' id_grupo=grupo.id %}" class="btn btn-danger btn-sm px-3">
+                                            Eliminar
+                                        </a>
+                                    </div>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-center text-muted">No hay grupos disponibles.</p>
+                    {% endif %}
+                </div>
+                <div class="text-center mb-4">
+                    <a href="{% url 'accounts:crear_grupo' %}" class="btn btn-success btn-sm shadow-sm">
+                    Crear un nuevo grupo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

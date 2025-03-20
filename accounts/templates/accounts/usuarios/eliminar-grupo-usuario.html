@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center rounded-top-4">
+                    <h4 class="mb-0">Eliminar Grupos de {{ usuario.username }}</h4>
+                </div>
+                <div class="card-body p-4">
+                    {% if error %}
+                        <div class="alert alert-danger" role="alert">
+                            {{ error }}
+                        </div>
+                    {% endif %}
+
+                    <form method="post" action="{% url 'accounts:eliminar_grupo_usuario' id_usuario=usuario.id %}">
+                        {% csrf_token %}
+                        <div class="form-group mb-3">
+                            <label for="grupos" class="h5">Selecciona Grupos a Eliminar</label>
+                            <select id="grupos" name="grupos" class="form-select" multiple>
+                                {% for grupo in grupos %}
+                                    <option value="{{ grupo.id }}">{{ grupo.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <small class="form-text text-muted">
+                                Mantén presionada la tecla <strong>Ctrl</strong> (Cmd en Mac) para seleccionar varios grupos.
+                            </small>
+                        </div>
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-danger btn-sm shadow-sm hover-opacity-75">
+                                Eliminar Grupos
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="mt-3 text-center">
+                        <a href="{% url 'accounts:editar_usuario' id_usuario=usuario.id %}" class="btn btn-primary btn-sm">Cancelar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

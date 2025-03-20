@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header text-center text-white rounded-top-3">
+                    <h4 class="mb-0">Detalles del Usuario</h4>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="form-group mb-3">
+                            <label><strong>Nombre de Usuario:</strong></label>
+                            <p class="form-control-static">{{ usuario.username }}</p>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="text-muted"><strong>Correo Electrónico:</strong></label>
+                            <p class="form-control-static">{{ usuario.email }}</p>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="text-muted"><strong>Tipo de Usuario:</strong></label>
+                            <p class="form-control-static">{{ usuario.user_type }}</p>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="text-muted"><strong>Permisos:</strong></label>
+                            <p class="form-control-static">
+                                {% for permiso in permisos %}
+                                    - {{ permiso.name }}<br>
+                                {% endfor %}
+                            </p>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="text-muted"><strong>Grupos:</strong></label>
+                            <p class="form-control-static">
+                                {% for grupo in grupos %}
+                                    {{ grupo.name }}{% if not forloop.last %}, {% endif %}
+                                {% endfor %}
+                            </p>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <a href="{% url 'accounts:home' %}" class="btn btn-sm btn-primary shadow-sm">Volver</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

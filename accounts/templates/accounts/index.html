@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 900px;">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header text-center text-white rounded-3">
+            <h4 class="mb-0">Lista de Usuarios</h4>
+        </div>
+        <div class="card-body">
+            {% if usuarios %}
+                <ul class="list-group list-group-flush">
+                    {% for usuario in usuarios %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center border-0 rounded-3 mb-3 shadow-sm">
+                            <div class="d-flex flex-column">
+                                <span class="fw-bold text-dark">{{ usuario.username }}</span>
+                                <span class="text-muted">{{ usuario.email }}</span>
+                            </div>
+                            <div class="btn-group">
+                                <a href="{% url 'accounts:ver_usuario' id_usuario=usuario.id %}" class="btn btn-sm btn-outline-primary me-2">Ver</a>
+                                <a href="{% url 'accounts:editar_usuario' id_usuario=usuario.id %}" class="btn btn-sm btn-outline-primary me-2">Editar</a>
+                                <a href="{% url 'accounts:eliminar_usuario' id_usuario=usuario.id %}" class="btn btn-sm btn-outline-danger me-2">Eliminar</a>
+                                <a href="#" class="btn btn-sm btn-outline-info">Permisos</a>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-center">No hay usuarios disponibles.</p>
+            {% endif %}
+        </div>
+
+        {% if request.user.is_superuser %}
+        <div class="text-center mb-4">
+            <a href="{% url 'accounts:crear_usuario' %}" class="btn btn-sm btn-primary shadow">Crear un nuevo usuario</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

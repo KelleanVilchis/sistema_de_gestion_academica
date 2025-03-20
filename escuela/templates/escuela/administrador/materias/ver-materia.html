@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header text-center text-white">
+                    <h4>Información de la Materia</h4>
+                </div>
+                <div class="card-body">
+                    <!-- Información principal de la materia -->
+                    <h5 class="text-center mb-4">{{ materia.nombre }}</h5>
+
+                    <ul class="list-group mb-4">
+                        <li class="list-group-item"><strong>Clave:</strong> {{ materia.id }}</li>
+                        <li class="list-group-item"><strong>Descripción:</strong> {{ materia.descripcion }}</li>
+                    </ul>
+
+                    <!-- Grupos a los que pertenece -->
+                    <h6 class="mb-3">Grupos Asociados:</h6>
+                    {% if materia.grupos.all %}
+                        <ul class="list-group mb-4">
+                            {% for grupo in materia.grupos.all %}
+                                <li class="list-group-item">{{ grupo.nombre }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-muted">Esta materia no está asociada a ningún grupo.</p>
+                    {% endif %}
+
+                    <!-- Botones de acción -->
+                    <div class="text-center">
+                        <a href="{% url 'escuela:inicio_materias' %}" class="btn btn-secondary">Regresar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

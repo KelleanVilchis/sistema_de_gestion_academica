@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header text-center text-white">
+                    <h4>Agregar Alumno a la Materia</h4>
+                </div>
+                <div class="card-body">
+                    <h5>Materia: <strong>{{ materia.nombre }}</strong></h5>
+                    <p>Grupo: <strong>{{ grupo.nombre }}</strong></p>
+                    <p>Profesor: <strong>{{ materia.profesor.nombre }}</strong></p>
+
+                    <hr>
+                    <form method="post" action="{% url 'escuela:agregar_alumno_materia_grupo' id_materia=materia.id id_grupo=grupo.id%}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="alumno" class="form-label">Seleccionar Alumno</label>
+                            <select id="alumno" name="alumno" class="form-select" required>
+                                <option value="">-- Seleccionar Alumno --</option>
+                                {% for alumno in alumnos_disponibles %}
+                                <option value="{{ alumno.id }}">{{ alumno.nombre }} - {{ alumno.username }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'escuela:ver_materia_grupo' id_materia=materia.id id_grupo=grupo.id %}" class="btn btn-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-primary">Agregar Alumno</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

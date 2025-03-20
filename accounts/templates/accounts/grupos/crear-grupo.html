@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center rounded-top">
+                    <h4 class="mb-0">Crear un Nuevo Grupo</h4>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Mostrar mensaje de error si existe -->
+                    {% if error %}
+                        <div class="alert alert-danger text-center" role="alert">
+                            {{ error }}
+                        </div>
+                    {% endif %}
+
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label for="group_name" class="form-label fw-semibold">Nombre del grupo:</label>
+                            <input type="text" id="group_name" name="group_name" class="form-control" required>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-sm px-4">
+                                Crear Grupo
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <a href="{% url 'accounts:ver_grupos' %}" class="text-primary fw-semibold text-decoration-none">
+                            Volver al listado de grupos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

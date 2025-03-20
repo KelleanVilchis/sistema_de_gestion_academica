@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-sm">
+                <div class="card-header text-center text-white">
+                    <h4>Mis Materias</h4>
+                </div>
+                <div class="card-body">
+                    {% if materias %}
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Materia</th>
+                                    <th>Grupo</th>
+                                    <th>Profesor</th>
+                                    <th>Estado</th>
+                                    <th>Calificación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for materia in materias %}
+                                <tr>
+                                    <td><a href="{% url "escuela:ver_materia_profe" id_materia=materia.materia.id id_grupo=materia.grupo.id %}" class="btn">{{ materia.materia.nombre }}</a></td>
+                                    <td>{{ materia.grupo.nombre }}</td>
+                                    <td>
+                                        <!-- Accedemos directamente a los profesores de cada materia -->
+                                        {% for asignacion in materia.profesores %}
+                                            <p>{{ asignacion.profesor.username }}</p>
+                                        {% empty %}
+                                            <p>No asignado</p>
+                                        {% endfor %}
+                                    </td>
+                                    <td>
+                                        {% if materia.calificacion is None %}
+                                            <span class="badge bg-warning text-dark">En espera</span>
+                                        {% elif materia.calificacion >= 70 %}
+                                            <span class="badge bg-success">Aprobado</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Reprobado</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if materia.calificacion is not None %}
+                                            <strong>{{ materia.calificacion }}</strong>
+                                        {% else %}
+                                            <span class="text-muted">Pendiente</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p class="text-center text-muted">No estás inscrito en ninguna materia.</p>
+                    {% endif %}
+                </div>
+                <div class="card-footer text-end">
+                    <a href="{% url 'escuela:home' %}" class="btn btn-secondary">Regresar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

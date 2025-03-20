@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header text-center text-white">
+                    <h4>Asignar Profesor a Materia</h4>
+                </div>
+                <div class="card-body">
+                    <h5>Materia: <strong>{{ materia.nombre }}</strong></h5>
+                    <p>Grupo: <strong>{{ grupo.nombre }}</strong></p>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="profesor" class="form-label">Seleccionar Profesor</label>
+                            <select name="profesor" id="profesor" class="form-control" required>
+                                <option value="">-- Seleccionar Profesor --</option>
+                                {% for profesor in profesores_disponibles %}
+                                <option value="{{ profesor.id }}">{{ profesor }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-success">Asignar Profesor</button>
+                            <a href="{% url 'escuela:ver_materia_grupo' id_materia=materia.id id_grupo=grupo.id %}" class="btn btn-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

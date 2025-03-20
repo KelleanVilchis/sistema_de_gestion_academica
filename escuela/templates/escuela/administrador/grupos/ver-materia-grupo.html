@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-lg">
+                <div class="card-header text-center text-white">
+                    <h4>Información de la Materia</h4>
+                </div>
+                <div class="card-body">
+                    <h5>Materia: <strong>{{ materia.nombre }}</strong></h5>
+                    <p>Grupo: <strong>{{ grupo.nombre }}</strong></p>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <p class="mb-0">Profesor:
+                            {% if profesor %}
+                                <strong>{{ profesor.username }}</strong>
+                            {% else %}
+                                Asignar un profesor
+                            {% endif %}
+                        </p>
+                    
+                        {% if profesores_asignados %}
+                            {% for asignacion in profesores_asignados %}
+                                <!-- Formulario para eliminar profesor -->
+                                 
+                                <form action="{% url 'escuela:eliminar_profesor_materia_grupo' id_materia=materia.id id_grupo=grupo.id id_profesor=profesor.id %}" 
+                                      method="POST" style="display: inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-danger btn-sm" 
+                                            onclick="return confirm('¿Estás seguro de eliminar a {{ asignacion.profesor.username }}?');">
+                                        Eliminar Profesor
+                                    </button>
+                                </form>
+                            {% endfor %}
+                        {% else %}
+                            <a href="{% url 'escuela:asignar_profesor_materia_grupo' id_materia=materia.id id_grupo=grupo.id %}" 
+                               class="btn btn-primary btn-sm">Asignar Profesor</a>
+                        {% endif %}
+                    </div>
+                    
+                    
+                    
+
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">Alumnos Inscritos</h5>
+                        <a href="{% url 'escuela:agregar_alumno_materia_grupo' id_materia=materia.id id_grupo=grupo.id %}" 
+                           class="btn btn-primary btn-sm">Agregar Alumno</a>
+                    </div>
+
+                    {% if alumnos %}
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Nombre del Alumno</th>
+                                <th>Calificación</th>
+                                <th>Profesor</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for alumno in alumnos %}
+                            <tr>
+                                <td>{{ alumno.alumno }}</td>
+                                <td>{% if alumno.calificacion is None %}0{% else %}{{alumno.calificacion}}{% endif %}</td>
+                                <td>
+                                    {{ profesor }}
+                                </td>
+                                <td>
+                                    <form method="post" action="{% url 'escuela:eliminar_alumno_materia_grupo' id_materia=materia.id id_grupo=grupo.id id_alumno=alumno.alumno.id %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro de que deseas eliminar este alumno de la materia?');">Eliminar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                        
+                    </table>
+                    {% else %}
+                    <p class="text-center text-muted">No hay alumnos inscritos en esta materia.</p>
+                    {% endif %}
+                </div>
+                <div class="card-footer text-end">
+                    <a href="{% url 'escuela:ver_grupos' %}" class="btn btn-secondary">Regresar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

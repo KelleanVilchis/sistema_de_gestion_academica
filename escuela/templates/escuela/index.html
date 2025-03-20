@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center rounded-top">
+                    <h3 class="mb-0">
+                        ¡Bienvenido al Sistema de Gestión Escolar 
+                        {% if request.user.user_type == 'PRF' %}Profesor{% elif request.user.user_type == 'ALU' %}Alumno{% endif %}, 
+                        {{ request.user.username }}!
+                    </h3>
+                </div>
+
+                <div class="card-body">
+                    {% if request.user.user_type == 'ADM' %}
+                        <p class="lead text-center">Gestiona estudiantes, profesores y cursos de forma eficiente.</p>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <a href="{% url 'escuela:ver_grupos' %}" class="btn btn-primary btn-lg w-100 shadow-sm hover-effect">
+                                    <i class="bi bi-speedometer2"></i> Grupos
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="{% url 'escuela:inicio_materias' %}" class="btn btn-success btn-lg w-100 shadow-sm hover-effect">
+                                    <i class="bi bi-people"></i> Materias
+                                </a>
+                            </div>
+                        </div>
+
+                    {% elif request.user.user_type == 'PRF' %}
+                        <p class="lead text-center">Califica y monitorea a tus alumnos.</p>
+                        <hr>
+                        <a href="{% url 'escuela:inicio_profesor' %}" class="btn btn-primary btn-lg w-100 shadow-sm hover-effect">
+                            <i class="bi bi-people"></i> Grupos
+                        </a>
+
+                    {% elif request.user.user_type == 'ALU' %}
+                        <p class="lead text-center">Revisa tus calificaciones y materias.</p>
+                        <hr>
+                        <a href="{% url 'escuela:ver_materias_alumno' %}" class="btn btn-success btn-lg w-100 shadow-sm">
+                            <i class="bi bi-book"></i> Materias
+                        </a>
+                    {% endif %}
+
+                    <div class="mt-4 text-center">
+                        <p class="text-muted">Si tienes dudas, contacta al administrador del sistema.</p>
+                    </div>
+                </div>
+
+                <div class="card-footer text-center bg-light rounded-bottom">
+                    <small class="text-secondary">&copy; {{ year }} Sistema de Gestión Escolar</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

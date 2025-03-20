@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center rounded-top">
+                    <h4 class="mb-0">Editar Grupo</h4>
+                </div>
+                <div class="card-body p-4">
+
+                    {% if error %}
+                        <div class="alert alert-danger" role="alert">
+                            {{ error }}
+                        </div>
+                    {% endif %}
+
+                    <!-- Formulario para mostrar información -->
+                    <form method="POST" action="{% url 'accounts:editar_grupo' id_grupo=grupo.id %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            {{ form.as_p }}
+                        </div>
+                        <div class="text-center">
+                            <button class="btn btn-primary btn-sm px-4">Mostrar</button>
+                        </div>
+                    </form>
+
+                    <!-- Sección de permisos actuales -->
+                    <div class="mt-4 border-bottom pb-3">
+                        <h5 class="text-center">Permisos del Grupo</h5>
+                        {% if grupo.permissions.all %}
+                            <ul class="list-group list-group-flush">
+                                {% for permiso in grupo.permissions.all %}
+                                    <li class="list-group-item fw-semibold text-secondary">
+                                        {{ permiso.name }}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="text-center text-muted">No tiene permisos asignados.</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Formulario para actualizar permisos -->
+                    {% if form_guardar %}
+                    <form method="POST" action="{% url 'accounts:guardar_editar_grupo' id_grupo=grupo.id %}" class="mt-4">
+                        {% csrf_token %}
+                        <h5 class="text-center">Actualizar Permisos</h5>
+                        <div class="mb-3">
+                            {{ form_guardar.as_p }}
+                        </div>
+                        <div class="text-center mt-3">
+                            <button type="submit" class="btn btn-success btn-sm px-4">
+                                Guardar Cambios
+                            </button>
+                        </div>
+                    </form>
+                    {% endif %}
+
+                    <!-- Botones de acciones -->
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'accounts:eliminar_grupo' id_grupo=grupo.id %}" class="btn btn-danger btn-sm px-4">
+                            Eliminar Grupo
+                        </a>
+                        <a href="{% url 'accounts:ver_grupos' %}" class="btn btn-secondary btn-sm px-4">
+                            Regresar
+                        </a>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

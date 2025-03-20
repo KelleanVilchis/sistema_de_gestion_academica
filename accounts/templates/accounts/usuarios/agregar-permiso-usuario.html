@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-gradient-primary text-white text-center rounded-top-4">
+                    <h4 class="mb-0">Agregar Permisos al Usuario</h4>
+                </div>
+                <div class="card-body p-4">
+                    {% if error %}
+                        <div class="alert alert-danger" role="alert">
+                            {{ error }}
+                        </div>
+                    {% endif %}
+
+                    <!-- Formulario para seleccionar permisos -->
+                    <form method="POST" action="{% url 'accounts:agregar_permiso_usuario' id_usuario=usuario.id %}" class="d-flex flex-column mb-4">
+                        {% csrf_token %}
+                        <div class="form-group mb-3">
+                            <label for="permisos" class="h5">Selecciona los Permisos</label>
+                            {{ form.as_p }}
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm py-2 shadow-sm">Mostrar Permisos</button>
+                    </form>
+
+                    <!-- Si form_guardar está disponible, mostrar permisos para guardar -->
+                    {% if form_guardar %}
+                        <form method="POST" action="{% url 'accounts:guardar_permiso_usuario' id_usuario=usuario.id %}" class="mt-4">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <h5 class="mb-3">Permisos Disponibles</h5>
+                                <div>
+                                    {{ form_guardar.as_p }}
+                                </div>
+                            </div>
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-success btn-sm py-2">Guardar Permisos</button>
+                            </div>
+                        </form>
+                    {% endif %}
+
+                    <!-- Botón de Regresar -->
+                    <div class="mt-4">
+                        <a href="{% url 'accounts:editar_usuario' id_usuario=usuario.id %}" class="btn btn-primary btn-sm py-2 shadow-sm">Regresar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
